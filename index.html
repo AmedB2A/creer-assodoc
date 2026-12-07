@@ -44,9 +44,9 @@
 <main>
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Gratuit · Sans inscription · Vos données restent sur votre ordinateur</p>
+    <p class="eyebrow">Gratuit · Statuts, PV et liste des dirigeants · Envoyés par email</p>
     <h1>Créer une association n'a jamais été aussi simple.</h1>
-    <p class="lead">Répondez à quelques questions. Vous obtenez vos <strong>statuts</strong>, le <strong>procès-verbal de l'assemblée constitutive</strong> et la <strong>liste des dirigeants</strong> en PDF, prêts à signer. Ensuite, on vous guide jusqu'à la déclaration officielle.</p>
+    <p class="lead">Répondez à quelques questions. Vous recevez par email vos <strong>statuts</strong>, le <strong>procès-verbal de l'assemblée constitutive</strong> et la <strong>liste des dirigeants</strong> en PDF, prêts à signer, avec votre compte AssoDoc gratuit. Ensuite, on vous guide jusqu'à la déclaration officielle.</p>
     <a class="btn primary" href="#outil">Créer mon association</a>
     <ul class="ticks">
       <li>Environ 15 minutes</li>
@@ -61,7 +61,7 @@
     <h2>Comment ça marche</h2>
     <ol class="steps">
       <li><b>Vous répondez au questionnaire</b><span>Nom, objet, siège, membres du bureau, cotisation.</span></li>
-      <li><b>Vous téléchargez vos documents</b><span>Statuts, PV de l'assemblée constitutive, liste des dirigeants.</span></li>
+      <li><b>Vous recevez vos documents</b><span>Par email, dès la création de votre compte AssoDoc gratuit.</span></li>
       <li><b>Vous les signez</b><span>Au moins deux dirigeants signent les statuts.</span></li>
       <li><b>Vous déclarez l'association en ligne</b><span>Sur service-public.fr, gratuitement. Récépissé en quelques jours.</span></li>
     </ol>
@@ -168,13 +168,16 @@
       <fieldset class="step" data-step="5" hidden>
         <legend>Vos documents sont prêts</legend>
         <div id="recap" class="recap"></div>
-        <div class="docs">
-          <button type="button" class="doc" data-doc="statuts"><b>Statuts</b><span>À signer par au moins deux dirigeants</span></button>
-          <button type="button" class="doc" data-doc="pv"><b>PV de l'assemblée constitutive</b><span>Signé par le président et le secrétaire de séance</span></button>
-          <button type="button" class="doc" data-doc="dirigeants"><b>Liste des dirigeants</b><span>Jointe à la déclaration</span></button>
-        </div>
-        <button type="button" class="btn primary block" id="dlAll">Télécharger les 3 documents</button>
-        <p class="small muted">Les documents sont générés dans votre navigateur : aucune information n'est envoyée ni conservée par AssoDoc.</p>
+        <div class="preview" aria-hidden="true"><div class="sheet" id="sheet"></div><div class="lock">Statuts, PV et liste des dirigeants<br><b>prêts à être envoyés</b></div></div>
+        <p class="lead2">Créez votre compte AssoDoc gratuit : vos <b>3 documents</b> vous sont envoyés par email dès la confirmation, et votre association est déjà configurée dans AssoDoc.</p>
+        <label>Votre email <span class="req">*</span>
+          <input name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr">
+          <small>C'est avec cet email que vous créerez votre compte. Les documents y seront envoyés.</small>
+        </label>
+        <label class="hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="consent" required> <span>J'ai informé les membres du bureau que leurs informations (identité, domicile, profession, nationalité) sont transmises à AssoDoc pour rédiger les documents de création. Voir la <a href="https://assodoc.fr/politique-confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+        <button type="button" class="btn primary block" id="send">Créer mon compte gratuit et recevoir mes documents</button>
+        <p class="small muted">Gratuit, sans carte bancaire. Les réponses non utilisées sont supprimées au bout de 30 jours.</p>
 
         <h3>Et maintenant : la déclaration</h3>
         <ol class="todo">
@@ -205,12 +208,12 @@
 <section class="faq">
   <div class="wrap narrow">
     <h2>Questions fréquentes</h2>
-    <details><summary>Combien coûte la création d'une association loi 1901 ?</summary><p>La déclaration et la publication au Journal officiel des associations (JOAFE) sont gratuites. Cet outil est lui aussi gratuit et sans inscription.</p></details>
+    <details><summary>Combien coûte la création d'une association loi 1901 ?</summary><p>La déclaration et la publication au Journal officiel des associations (JOAFE) sont gratuites. Cet outil est lui aussi gratuit : il suffit de créer un compte AssoDoc gratuit pour recevoir les documents.</p></details>
     <details><summary>Combien de personnes faut-il pour créer une association ?</summary><p>Au moins deux. Les statuts doivent être signés par au moins deux des dirigeants qui figurent sur la liste déclarée.</p></details>
     <details><summary>Quelles mentions sont obligatoires dans les statuts ?</summary><p>Le nom de l'association, son objet et l'adresse de son siège. Le reste (organisation, assemblées, cotisations) est libre : les statuts générés ici proposent un fonctionnement simple, à adapter si besoin.</p></details>
     <details><summary>Quels documents faut-il pour la déclaration ?</summary><p>Les statuts datés et signés et la liste des dirigeants (nom, prénom, profession, domicile, nationalité, fonction). Le procès-verbal de l'assemblée constitutive est utile pour garder une trace des décisions et souvent demandé par la banque.</p></details>
     <details><summary>Combien de temps faut-il ?</summary><p>Le questionnaire prend environ 15 minutes. Après la déclaration en ligne, le greffe délivre un récépissé en général sous quelques jours, puis la création est publiée au Journal officiel.</p></details>
-    <details><summary>Mes informations sont-elles enregistrées ?</summary><p>Non. Les documents sont générés directement dans votre navigateur. Rien n'est envoyé à AssoDoc ni conservé : si vous fermez la page, les réponses sont perdues.</p></details>
+    <details><summary>Mes informations sont-elles enregistrées ?</summary><p>Vos réponses sont transmises à AssoDoc uniquement pour rédiger vos documents. Si aucun compte n'est créé, elles sont supprimées au bout de 30 jours. Une fois le compte créé, vous pouvez supprimer votre dossier de création à tout moment.</p></details>
     <details><summary>Et en Alsace-Moselle ?</summary><p>Les associations du Bas-Rhin, du Haut-Rhin et de la Moselle relèvent d'un droit local (inscription au tribunal judiciaire, mentions particulières dans les statuts). Les modèles proposés ici ne sont pas adaptés à ce cas.</p></details>
   </div>
 </section>
@@ -223,7 +226,6 @@
   </div>
 </footer>
 
-<script src="jspdf.umd.min.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
