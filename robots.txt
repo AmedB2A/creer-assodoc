@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://creer.assodoc.fr/sitemap.xml
